@@ -46,6 +46,7 @@ namespace CapFrameX.Remote
                     m.WithController(() => new MetricsController(iocContainer.Resolve<IOnlineMetricService>()));
                     m.WithController(() => new VersionController(iocContainer.Resolve<IAppVersionProvider>()));
                     m.WithController(() => new OSDController(iocContainer.Resolve<IOverlayService>()));
+                    m.WithController(() => new HardwareStatsController(iocContainer.Resolve<SensorSnapshotCache>()));
                 })
                 .WithModule(new OSDWebsocketModule("/ws/osd", iocContainer.Resolve<IOverlayService>()))
                 .WithModule(new SensorWebsocketModule("/ws/sensors", iocContainer.Resolve<ISensorService>(), iocContainer.Resolve<ISensorConfig>(), (_, __) => true, (sensorConfig, isActive) => sensorConfig.WsSensorsEnabled = isActive))

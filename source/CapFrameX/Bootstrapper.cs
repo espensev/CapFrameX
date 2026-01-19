@@ -122,6 +122,7 @@ namespace CapFrameX
             Container.Register<IOverlayService, OverlayService>(Reuse.Singleton);
             Container.Register<IOnlineMetricService, OnlineMetricService>(Reuse.Singleton);
             Container.Register<ISensorService, SensorService>(Reuse.Singleton);
+            Container.Register<CapFrameX.ApiInterface.SensorSnapshotCache>(Reuse.Singleton);
             var pathService = Container.Resolve<IPathService>();
             var sensorConfigFolder = pathService.ConfigFolder;
             // We don't use a sensor config for new LibreHardwareMonitor based sensor service

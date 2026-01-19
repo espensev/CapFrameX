@@ -122,10 +122,12 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="HardwareStatsController.cs" />
     <Compile Include="JsonPayload\StartCapturePayload.cs" />
     <Compile Include="MetricsController.cs" />
     <Compile Include="OSDController.cs" />
     <Compile Include="OSDWebsocketModule.cs" />
+    <Compile Include="SensorSnapshotCache.cs" />
     <Compile Include="SensorWebsocketModule.cs" />
     <Compile Include="VersionController.cs" />
     <Compile Include="WebserverFactory.cs" />
